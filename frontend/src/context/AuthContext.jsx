@@ -73,7 +73,7 @@ export const AuthProvider = ({ children }) => {
 
   //This makes these values available throughout the application
   return (
-    <AuthContext.Provider value={{ user, loading, login, loginWithGoogle, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, loginWithToken, loginWithGoogle, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
