@@ -35,7 +35,7 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  //Called when the user submits the login form.
+  //Called when the user submits the login form. Normal email/password login
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
     localStorage.setItem('token', res.data.token);
@@ -52,6 +52,21 @@ export const AuthProvider = ({ children }) => {
     setUser(res.data.user);
     return res.data.user;
   };
+
+  // Google OAuth — token arrives via URL, fetch user profile
+  const loginWithToken = async (token) => {
+    localStorage.setItem('token', token);
+    const res = await api.get('/auth/me');
+    setUser(res.data.user);
+    return res.data.user;
+  };
+
+  // Redirect to Google OAuth — backend handles the rest
+  const loginWithGoogle = () => {
+    const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    window.location.href = `${backendUrl}/api/auth/google`;
+  };
+
 
   //Called when the user clicks the logout button.
   const logout = () => { localStorage.removeItem('token'); setUser(null); };

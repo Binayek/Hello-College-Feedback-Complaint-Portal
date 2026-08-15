@@ -17,6 +17,7 @@ import { StudentDashboard, StudentComplaints } from './pages/student/StudentPage
 import { TeacherDashboard, TeacherComplaints } from './pages/teacher/TeacherPages';
 import { AdminDashboard, AdminComplaints, AdminAnalytics, AdminUsers } from './pages/admin/AdminPages';
 import LandingPage from "./pages/LandingPage";
+import GoogleCallback from './pages/GoogleCallback';
 
 //css
 import './index.css';
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/" element={<PublicRoute><LandingPage /></PublicRoute>} />
           <Route path="/login" element={<PublicRoute><Login /></PublicRoute>}/>
           <Route path="/register"  element={<PublicRoute><Register /></PublicRoute>}/>
+          <Route path="/auth/callback" element={<GoogleCallback />} />
           
           {/* Student */}
           <Route element={<AppLayout allowedRole="student" />}>

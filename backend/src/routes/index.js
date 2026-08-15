@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const passport = require('passport');
 const { authenticate, authorize } = require('../middleware/auth');
 const profanityFilter = require("../middleware/profanityFilter");
 const moderation = require('../middleware/moderation');
@@ -15,6 +16,26 @@ const users      = require('../controllers/userController');
 router.post('/auth/register', auth.register);
 router.post('/auth/login',    auth.login);
 router.get ('/auth/me',       authenticate, auth.me);
+
+// ── Google OAuth ──────────────────────────────────────────
+// Step 1: redirect user to Google
+router.get('/auth/google',
+  passport.authenticate('google', { scope: ['profile', 'email'] })
+);
+
+// Step 2: Google redirects back here with code
+router.get('/auth/google/callback',
+  passport.authenticate('google', { session: false, failureRedirect: `${process.env.FRONTEND_URL}/login?error=google_failed` }),
+  (req, res) => {
+    // Issue our own JWT — same as normal login
+    const token = jwt.sign({ userId: req.user.id }, process.env.JWT_SECRET, {
+      expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+    });
+
+    // Redirect to frontend with token in URL — frontend reads it and stores in localStorage
+    res.redirect(`${process.env.FRONTEND_URL}/auth/callback?token=${token}&role=${req.user.role}`);
+  }
+)
 
 // ── Community Board ───────────────────────────────────────
 router.get   ('/community/categories', authenticate, community.getCategories);
