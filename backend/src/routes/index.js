@@ -3,6 +3,7 @@ const router = express.Router();
 const passport = require('passport');
 const { authenticate, authorize } = require('../middleware/auth');
 const profanityFilter = require("../middleware/profanityFilter");
+const jwt      = require('jsonwebtoken');
 const moderation = require('../middleware/moderation');
 const decisionEngine = require('../middleware/decisionEngine');
 
