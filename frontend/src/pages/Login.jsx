@@ -56,7 +56,7 @@ export default function Login() {
         <p className="auth-tagline">Student Feedback & Complaint Portal</p>
 
         {/* Google button */}
-        <button
+        <button type="button"
           onClick={loginWithGoogle}
           style={{
             width: '100%', display: 'flex', alignItems: 'center',

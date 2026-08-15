@@ -64,7 +64,7 @@ export const AuthProvider = ({ children }) => {
   // Redirect to Google OAuth — backend handles the rest
   const loginWithGoogle = () => {
     const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-    window.location.href = `${backendUrl}/api/auth/google`;
+    window.location.href = `${backendUrl}/auth/google`;
   };
 
 
@@ -73,7 +73,7 @@ export const AuthProvider = ({ children }) => {
 
   //This makes these values available throughout the application
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, loginWithGoogle, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
