@@ -74,7 +74,7 @@ function ComplaintDetailModal({ complaintId, onClose }) {
                         content={r.content}
                         author={`${r.responder_name} (${r.responder_role})`}
                         time={r.created_at}
-                        color="#EFF6FF"
+                        color="#FBF6EF"
                         borderColor="var(--primary)"
                       />
                     ))}

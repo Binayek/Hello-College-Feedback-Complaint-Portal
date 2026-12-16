@@ -96,7 +96,7 @@ function ComplaintModal({ complaintId, onClose, onUpdate }) {
                     {data.responses.map(r => (
                       <ResponseBox key={r.id} content={r.content}
                         author={`${r.responder_name} (${r.responder_role})`}
-                        time={r.created_at} color="#EFF6FF" borderColor="var(--primary)" />
+                        time={r.created_at} color="#FBF6EF" borderColor="var(--primary)" />
                     ))}
                   </div>
                 </div>

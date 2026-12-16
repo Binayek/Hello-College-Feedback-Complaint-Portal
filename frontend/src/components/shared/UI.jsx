@@ -56,7 +56,7 @@ export const SectionLabel = ({ children }) => (
 );
 
 //displays a respnse from teacher or admin.
-export const ResponseBox = ({ content, author, time, color = '#EFF6FF', borderColor = 'var(--primary)' }) => (
+export const ResponseBox = ({ content, author, time, color = '#FBF6EF', borderColor = 'var(--primary)' }) => (
   <div style={{ background: color, padding: '1rem', borderRadius: 6, borderLeft: `3px solid ${borderColor}` }}>
     <p style={{ fontSize: '0.875rem' }}>{content}</p>
     {(author || time) && (

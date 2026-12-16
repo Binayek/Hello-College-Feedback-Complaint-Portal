@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="250" height="56" viewBox="0 0 250 56" role="img" aria-label="Hello College">
   <text x="0" y="38" font-family="Inter,Arial,sans-serif" font-size="28" letter-spacing="-1.1">
-    <tspan font-weight="800" fill="#2563EB">Hello</tspan>
-    <tspan font-weight="500" fill="#0F172A"> College</tspan>
+    <tspan font-weight="800" fill="#A9744F">Hello</tspan>
+    <tspan font-weight="500" fill="#3A2618"> College</tspan>
   </text>
 </svg>

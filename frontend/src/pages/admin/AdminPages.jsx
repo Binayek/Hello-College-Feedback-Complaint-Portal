@@ -573,7 +573,7 @@ export function AdminUsers() {
   };
 
   //define role colors for badges
-  const roleColors = { admin: '#C2410C', teacher: '#6D28D9', student: '#2563EB' };
+  const roleColors = { admin: '#8C5E3C', teacher: '#3A2618', student: '#A9744F' };
 
   //rendering manage users page
   return (
