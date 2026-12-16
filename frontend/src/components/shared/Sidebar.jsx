@@ -137,7 +137,7 @@ export default function Sidebar() {
         {/* Sidebar header with logo and user role badge */}
         <div className="sidebar-header">
           <div className="sidebar-logo-wrap">
-            <div className="sidebar-logo"><Logo width={200} /></div>
+            <div className="sidebar-logo"><Logo width={200} inverse /></div>
             <div className="sidebar-badge">{user?.role}</div>
           </div>
           <button className="sidebar-close" onClick={() => setSidebarOpen(false)} aria-label="Close">
@@ -231,7 +231,7 @@ export function MobileTopbar() {
         <Menu size={22} />
       </button>
 
-      <span className="mobile-topbar-title"><div className="sidebar-logo"><Logo width={200} /></div></span>
+      <span className="mobile-topbar-title"><div className="sidebar-logo"><Logo width={200} inverse /></div></span>
 
       {/* Bell */}
       <div style={{ position: 'relative' }} ref={bellRef}>
